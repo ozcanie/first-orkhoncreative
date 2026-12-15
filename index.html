@@ -242,6 +242,94 @@ details.panel[open] summary::after{background:var(--glow);color:var(--hall)}
 /* İletişim bölümü: kart başlıkları ve yazılar "İletişim" başlığıyla aynı renk */
 #iletisim .panel h3,#iletisim .panel p,#iletisim .panel a:not(.btn){color:var(--onhall)}
 
+/* ===== v5: mobil uyum, üst çubuk, SVG oklar, ateş yazıları ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* Üst çubuk: 3 sütunlu ızgara. Marka, keçi ve dil butonu aynı yatay eksende, tam ortada */
+nav{display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:64px;align-items:center;gap:8px;flex-wrap:nowrap;padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));height:calc(env(safe-area-inset-top,0px) + 64px)}
+nav #brand{grid-column:1;grid-row:1;position:static;justify-self:start;display:flex;align-items:center;height:44px;margin:0;padding:0;line-height:1;font-size:clamp(17px,4.8vw,26px);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+nav #goat{grid-column:2;grid-row:1;position:static;transform:none;width:36px;height:36px;justify-self:center;align-self:center}
+nav #lang{grid-column:3;grid-row:1;position:relative;top:auto;right:auto;justify-self:end;align-self:center;height:40px}
+#lm{top:calc(100% + 8px)}
+#bar{top:calc(env(safe-area-inset-top,0px) + 63px)}
+
+nav{background:color-mix(in srgb,var(--stone) 84%,transparent)}
+
+/* Oklar: emoji yerine SVG (her cihazda aynı görünür) */
+#isler .panel h3::after{content:"";font-size:0;color:transparent;background:var(--hall) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f2ead9' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M8 7h9v9'/%3E%3C/svg%3E") center/18px 18px no-repeat}
+#isler .panel:hover h3::after,#isler .panel.lit h3::after{transform:rotate(45deg) scale(1.08);background:var(--glow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23342c23' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M8 7h9v9'/%3E%3C/svg%3E") center/18px 18px no-repeat}
+
+/* Dokunmatik cihazlarda: ekranın ortasındaki kart ışıkla yanar, parmak kartı eğer */
+.panel{-webkit-tap-highlight-color:transparent}
+.panel.lit::after{opacity:1}
+.panel.lit{border-color:color-mix(in srgb,var(--glow) 70%,var(--hi))}
+#isler .panel.lit::before{opacity:.14;transform:translate(-6px,-8px) rotate(-6deg)}
+@media(hover:none){.panel:not(.lit):hover::after{opacity:0}#iletisim .panel::after{display:none}}
+
+/* Ateş yazıları: sadece taş bölümünde görünür, iletişim bölümü üstünü kırpar */
+#flashes{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden;clip-path:inset(0 0 var(--cut,0px) 0)}
+#flashes .flash{position:absolute}
+
+@media(max-width:620px){
+  section{padding-left:5%;padding-right:5%}
+  .panel{padding:22px 20px}
+  #isler .panel{min-height:0;padding:24px 20px 28px}
+  .forge{border-radius:20px}
+}
+
+/* ===== v6: sohbet asistanı ===== */
+#iletisim{padding-bottom:104px}
+#chat{position:fixed;z-index:40;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + var(--kb,0px));display:flex;flex-direction:column;align-items:flex-end;gap:12px;pointer-events:none}
+#chat>*{pointer-events:auto}
+#chBtn{position:relative;width:62px;height:62px;padding:0;border-radius:50%;border:2px solid #f2ead9cc;background:var(--hall);color:var(--onhall);display:grid;place-items:center;cursor:pointer;box-shadow:0 14px 30px -8px #000a,inset 0 1px 0 #fff2;transition:transform .25s,box-shadow .25s;-webkit-tap-highlight-color:transparent}
+#chBtn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 20px 36px -8px #000b,inset 0 1px 0 #fff2}
+#chBtn:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+#chBtn::before{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--glow);opacity:0;animation:chPulse 2.4s ease-out 1.5s 3}
+@keyframes chPulse{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.55)}}
+#chBtn svg{grid-area:1/1;width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s,opacity .25s}
+#chBtn .x{opacity:0;transform:rotate(-90deg) scale(.6)}
+#chat.open #chBtn .c{opacity:0;transform:rotate(90deg) scale(.6)}
+#chat.open #chBtn .x{opacity:1;transform:none}
+#chTease{max-width:230px;padding:12px 16px;border-radius:18px 18px 4px 18px;background:var(--onhall);color:var(--hall);font:700 14px/1.4 "Plus Jakarta Sans",sans-serif;box-shadow:0 14px 30px -10px #0008;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .4s,transform .4s,visibility .4s;cursor:pointer}
+#chTease.show{opacity:1;visibility:visible;transform:none}
+#chPanel{position:absolute;right:0;bottom:74px;width:min(390px,calc(100vw - 32px));height:min(580px,calc(100vh - 120px));height:min(580px,calc(var(--vvh,100dvh) - 120px));display:flex;flex-direction:column;border-radius:26px;overflow:hidden;background:linear-gradient(150deg,color-mix(in srgb,var(--hi) 42%,var(--stone)),var(--stone) 72%);border:1px solid color-mix(in srgb,var(--hi) 75%,transparent);box-shadow:0 30px 70px -20px #000b,inset 0 1px 0 #fff5;opacity:0;visibility:hidden;transform:translateY(16px) scale(.96);transform-origin:bottom right;transition:opacity .3s,transform .35s cubic-bezier(.2,.7,.2,1),visibility .3s}
+#chat.open #chPanel{opacity:1;visibility:visible;transform:none}
+#chHead{display:flex;align-items:center;gap:12px;padding:16px 18px;background:var(--hall);color:var(--onhall)}
+#chHead .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#ffffff1f}
+#chHead .av svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+#chTitle{display:block;font:800 16px/1.2 "Plus Jakarta Sans",sans-serif}
+#chSub{display:block;font:600 12.5px/1.3 "Plus Jakarta Sans",sans-serif;opacity:.78;margin-top:2px}
+#chLog{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:16px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:86%;padding:10px 14px;border-radius:18px;font:600 15px/1.5 "Plus Jakarta Sans",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.b{align-self:flex-start;border-bottom-left-radius:6px;background:color-mix(in srgb,var(--hi) 55%,var(--stone));border:1px solid color-mix(in srgb,var(--hi) 70%,transparent)}
+.m.u{align-self:flex-end;border-bottom-right-radius:6px;background:var(--hall);color:var(--onhall)}
+.m.err{border-color:#c2573a88}
+.typ{display:flex;gap:5px;align-items:center;padding:15px 16px}
+.typ i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.35;animation:chDot 1s infinite}
+.typ i:nth-child(2){animation-delay:.15s}.typ i:nth-child(3){animation-delay:.3s}
+@keyframes chDot{40%{opacity:1;transform:translateY(-3px)}}
+#chChips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}
+#chChips[hidden]{display:none}
+.chip{padding:8px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);background:transparent;color:var(--ink);font:700 13.5px/1.2 "Plus Jakarta Sans",sans-serif;cursor:pointer;transition:background .2s,color .2s;-webkit-tap-highlight-color:transparent}
+.chip:hover{background:var(--hall);color:var(--onhall)}
+.chip:focus-visible,#chSend:focus-visible,#chQuote:focus-visible{outline:3px solid var(--glow)}
+#chForm{display:flex;gap:8px;padding:10px 12px 8px;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+#chIn{flex:1;min-width:0;padding:12px 16px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);background:var(--onhall);color:var(--hall);font:600 16px "Plus Jakarta Sans",sans-serif}
+#chIn:focus-visible{outline:3px solid var(--glow)}
+#chSend{flex:none;width:46px;height:46px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:var(--hall);color:var(--onhall);cursor:pointer;transition:transform .2s}
+#chSend:hover{transform:scale(1.07)}
+#chSend svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#chFoot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:2px 16px 12px;font:600 11.5px/1.4 "Plus Jakarta Sans",sans-serif;opacity:.82}
+#chQuote{flex:none;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:800;text-decoration:underline;cursor:pointer}
+@media(max-width:520px){
+  #chat{right:max(10px,env(safe-area-inset-right,0px))}
+  #chPanel{width:calc(100vw - 20px);height:min(calc(100vh - 96px),640px);height:min(calc(var(--vvh,100dvh) - 96px),640px);border-radius:22px}
+}
+@media(prefers-reduced-motion:reduce){
+  #chBtn::before{display:none}
+  #chPanel,#chTease,#chBtn svg{transition:none}
+  .typ i{animation:none}
+}
+
 /* Giriş başlığı: harf harf kazınma hissi */
 .intro h1{animation:carve 1.1s cubic-bezier(.2,.7,.2,1) both}
 @keyframes carve{from{opacity:0;letter-spacing:.08em;filter:blur(6px)}to{opacity:1}}
@@ -409,12 +497,26 @@ details.panel[open] summary::after{background:var(--glow);color:var(--hall)}
 </div>
 </div>
 </main>
+<div id="chat">
+<div id="chTease" role="button" tabindex="-1" data-en="Questions? Write to us here.">Sorularınız için buradan yazabilirsiniz.</div>
+<div id="chPanel" role="dialog" aria-labelledby="chTitle">
+<div id="chHead"><div class="av"><svg viewBox="4 6 60 56" aria-hidden="true"><path d="M16 58V40H44V58M44 40L49 25L59 30M49 25C47 4 18 4 13 26M16 40L8 33"/></svg></div><div><strong id="chTitle">OrkhonCreative</strong><small id="chSub"></small></div></div>
+<div id="chLog" role="log" aria-live="polite"><div class="m b" data-en="Hello, welcome to OrkhonCreative. How can I help you with our services, our way of working, or getting a quote?">Merhaba, OrkhonCreative’e hoş geldiniz. Hizmetlerimiz, çalışma sürecimiz ya da teklif almak için size nasıl yardımcı olabilirim?</div></div>
+<div id="chChips"><button type="button" class="chip" data-en="What services do you offer?">Hizmetleriniz neler?</button><button type="button" class="chip" data-en="How do you work?">Nasıl çalışıyorsunuz?</button><button type="button" class="chip" data-en="I’d like a quote">Teklif almak istiyorum</button><button type="button" class="chip" data-en="How is pricing set?">Fiyat nasıl belirleniyor?</button></div>
+<form id="chForm" autocomplete="off"><input id="chIn" type="text" maxlength="500" placeholder="Mesajınızı yazın" data-en-ph="Type your message" aria-label="Mesajınız" data-en-al="Your message"><button type="submit" id="chSend" aria-label="Gönder" data-en-al="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form>
+<div id="chFoot"><span id="chNote"></span><button type="button" id="chQuote" data-en="Quote form">Teklif formu</button></div>
+</div>
+<button id="chBtn" type="button" aria-expanded="false" aria-controls="chPanel" aria-label="Asistanı aç"><svg class="c" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.2A8 8 0 1 1 21 12z"/><path d="M9 12h.01M12 12h.01M15 12h.01" stroke-width="2.8"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
 <script>
 document.documentElement.classList.add("js");
 
 // ===== BİLGİLERİNİZİ BURAYA YAZIN =====
 // whatsapp: ülke koduyla, başında + veya 0 olmadan. Örnek: "905551112233". Boş bırakırsanız WhatsApp butonu görünmez.
 const INFO={email:"orkhoncreative@gmail.com",whatsapp:""};
+// Sohbet asistanı: Worker adresinizi buraya yazın, örn. "https://orkhon-chat.KULLANICI.workers.dev"
+// Boş bırakırsanız asistan, sitedeki bilgilerden hazır yanıt verir (yapay zekâ kullanmaz).
+const CHAT={endpoint:"",maxHistory:12};
 // Gerçek profil adreslerinizi yazın (şu an yalnızca ana sayfalara gider).
 const SOCIAL=[
 ["Instagram","https://instagram.com",'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/>'],
@@ -424,6 +526,7 @@ const SOCIAL=[
 if(INFO.whatsapp)SOCIAL.push(["WhatsApp","https://wa.me/"+INFO.whatsapp,'<path d="M3 21l1.5-5A9 9 0 1 1 8 19.500zM9 8c-1 4 3 8 7 7l-.5-2-2 .5-3-3 .5-2z"/>']);
 
 const $=id=>document.getElementById(id),R=Math.random;
+const FL=document.createElement("div");FL.id="flashes";FL.setAttribute("aria-hidden","true");document.body.append(FL);
 let hit=false,lang="tr";
 const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
 
@@ -475,7 +578,7 @@ function setLang(l){
   document.querySelectorAll("[data-en-ph]").forEach(e=>{if(e.dataset.trPh===undefined)e.dataset.trPh=e.placeholder;e.placeholder=l=="en"?e.dataset.enPh:e.dataset.trPh});
   document.querySelectorAll("[data-en-al]").forEach(e=>{if(e.dataset.trAl===undefined)e.dataset.trAl=e.getAttribute("aria-label");e.setAttribute("aria-label",l=="en"?e.dataset.enAl:e.dataset.trAl)});
   $("goat").setAttribute("aria-label",l=="en"?"Back to top":"Başa dön");
-  $("on").textContent="";say()}
+  $("on").textContent="";say();if(window.chatRefresh)window.chatRefresh()}
 const menu=o=>{$("lm").classList.toggle("open",o);$("lb").setAttribute("aria-expanded",o)};
 $("lb").onclick=e=>{e.stopPropagation();menu(!$("lm").classList.contains("open"))};
 addEventListener("click",()=>menu(false));addEventListener("keydown",e=>{if(e.key==="Escape")menu(false)});
@@ -537,6 +640,7 @@ figEls.forEach(e=>UP[e.dataset.scene](reduce?.5:0));forge(reduce?.95:0);
 
 /* ===== Kaydırma: kurgu ekranı + ilerleme çubuğu ===== */
 function scroll(){const max=document.documentElement.scrollHeight-innerHeight;
+FL.style.setProperty("--cut",Math.max(0,innerHeight-$("iletisim").getBoundingClientRect().top)+"px");
 const frac=max>0?Math.min(1,scrollY/max):0;
 $("runes").style.opacity=.85-.65*(frac||0);
 $("bar").style.transform=`scaleX(${frac})`;
@@ -546,7 +650,7 @@ const c=clamp(p/.25),show=clamp((p-.3)/.25),on=p>=.26;
 set("cursor","transform",`translate(${520-162*c} ${370-102*c})`);set("ripple","opacity",p>=.25&&p<.32?1:0);
 set("play","d",on?"M353 261h4v14h-4zM360 261h4v14h-4z":"M354 261L366 268L354 275Z");
 set("title","opacity",show);set("title","transform",`translate(0 ${24*(1-show)})`);
-set("head","d",`M${130+420*clamp((p-.26)/.74)} 290V392`);if(!reduce)scenes()}
+set("head","d",`M${130+420*clamp((p-.26)/.74)} 290V392`);if(!reduce){scenes();if(window.scrollTilt)window.scrollTilt()}}
 let tick=false;const onScr=()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;scroll()})};
 addEventListener("scroll",onScr,{passive:true});addEventListener("resize",onScr);scroll();
 
@@ -567,14 +671,126 @@ if(!reduce&&matchMedia("(hover:hover) and (pointer:fine)").matches){
   });
 }
 
+
+/* ===== Dokunmatik cihazlar: kartlar kaydırmaya ve parmağa tepki verir ===== */
+if(!reduce&&matchMedia("(hover:none)").matches){
+  const cards=[...document.querySelectorAll("[data-tilt]")];
+  const TR="transform .2s ease-out,box-shadow .25s,border-color .25s,opacity .7s";
+  const touchMove=(el,e)=>{const b=el.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;
+    el.dataset.touch=1;el.classList.add("lit");
+    el.style.setProperty("--mx",(x+.5)*100+"%");el.style.setProperty("--my",(y+.5)*100+"%");
+    el.style.transition="transform .12s ease-out,box-shadow .25s,border-color .25s,opacity .7s";el.style.transitionDelay="0s";
+    el.style.transform=`perspective(700px) rotateY(${(x*10).toFixed(2)}deg) rotateX(${(-y*10).toFixed(2)}deg) translateY(-3px)`};
+  cards.forEach(el=>{
+    el.addEventListener("pointerdown",e=>touchMove(el,e));
+    el.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")touchMove(el,e)});
+    const up=()=>{delete el.dataset.touch;window.scrollTilt()};
+    el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up);
+  });
+  window.scrollTilt=()=>{
+    const vh=innerHeight,rs=cards.map(el=>el.getBoundingClientRect());
+    cards.forEach((el,i)=>{
+      if(el.dataset.touch||!el.classList.contains("in"))return;
+      const r=rs[i];
+      if(r.bottom<0||r.top>vh){el.classList.remove("lit");return}
+      const p=Math.max(-1,Math.min(1,((r.top+r.height/2)-vh*.5)/(vh*.5)));
+      el.classList.toggle("lit",Math.abs(p)<.42);
+      el.style.setProperty("--mx",(50-p*38).toFixed(1)+"%");el.style.setProperty("--my",(50+p*45).toFixed(1)+"%");
+      if(el.style.transition!==TR){el.style.transition=TR;el.style.transitionDelay="0s"}
+      el.style.transform=`perspective(700px) rotateX(${(p*5).toFixed(2)}deg) rotateY(${(p*-3).toFixed(2)}deg)`;
+    });
+  };
+  window.scrollTilt();
+}
+
 /* ===== Parlayan yazıt harfleri ===== */
-function flash(){if(reduce||document.hidden)return;
+function flash(){if(reduce||document.hidden)return;if($("iletisim").getBoundingClientRect().top<innerHeight*.3)return;
 const n=R()<.5?1:2,side=R()<.5?0:1;for(let i=0;i<n;i++){const e=document.createElement("div");e.className="flash";e.setAttribute("aria-hidden","true");e.textContent=word(3+(R()*5|0));
-document.body.append(e);e.style.left=R()*Math.max(0,innerWidth-e.offsetWidth)+"px";e.style.top=80+((side+i)%2+R()*.9)*(innerHeight-140)/2+"px";const d=R()<.5?70:-70;
+FL.append(e);e.style.left=R()*Math.max(0,innerWidth-e.offsetWidth)+"px";e.style.top=80+((side+i)%2+R()*.9)*(innerHeight-140)/2+"px";const d=R()<.5?70:-70;
 e.animate([{opacity:0,transform:`translateX(${-d}px)`},{opacity:1,transform:"none",offset:.35},{opacity:1,offset:.65},{opacity:0,transform:`translateX(${d}px)`}],{duration:4500,delay:i*250,easing:"ease-in-out"}).onfinish=()=>e.remove()}}
 const top0=()=>scrollTo({top:0,behavior:reduce?"auto":"smooth"});$("brand").onclick=top0;$("brand").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();top0()}};
 // Kopyalama/sağ tık engeli (form alanları hariç)
 for(const t of ["copy","cut","contextmenu","dragstart"])addEventListener(t,e=>{if(!e.target.closest?.("input,textarea,select"))e.preventDefault()});
+/* ===== Sohbet asistanı ===== */
+(function(){
+const chat=$("chat"),btn=$("chBtn"),log=$("chLog"),form=$("chForm"),inp=$("chIn"),chips=$("chChips"),tease=$("chTease");
+const live=!!CHAT.endpoint,mail=INFO.email||"";
+const sub=$("chSub"),note=$("chNote");
+sub.textContent=live?"Yapay zekâ destekli asistan":"Hızlı yanıt asistanı";sub.dataset.en=live?"AI-powered assistant":"Quick-answer assistant";
+note.textContent=live?"Yanıtlar yapay zekâ ile üretilir ve hata içerebilir. Kişisel veya ödeme bilgisi yazmayın.":"Kişisel veya ödeme bilgisi yazmayın.";
+note.dataset.en=live?"Replies are AI-generated and may contain errors. Please don’t share personal or payment details.":"Please don’t share personal or payment details.";
+const hist=[];let busy=false,opened=false;
+const touch=()=>matchMedia("(hover:none)").matches;
+const norm=t=>t.toLocaleLowerCase("tr").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ı/g,"i");
+
+/* Hazır yanıtlar: yalnızca sitedeki gerçek bilgilere dayanır, fiyat/süre/garanti uydurmaz */
+const T=[
+["thanks",/tesekkur|sag ol|eyvallah|thank/,"Rica ederiz. Başka bir konuda yardımcı olabilirsem yazmanız yeterli.","You’re welcome. Just write if I can help with anything else."],
+["hi",/^(merhaba|selam|iyi gunler|gunaydin|iyi aksamlar|hello|hi|hey)\b/,"Merhaba, OrkhonCreative’e hoş geldiniz. Hizmetlerimiz, çalışma sürecimiz ya da teklif almak için size nasıl yardımcı olabilirim?","Hello, welcome to OrkhonCreative. How can I help you with our services, our way of working, or getting a quote?"],
+["price",/fiyat|ucret|kac para|maliyet|butce|paket|price|pricing|cost|budget|how much/,"Fiyat, işin kapsamına göre değişir; çekim, kurgu ve içerik sayısı gibi unsurlar belirleyicidir. Kapsamı ve teklifi iş başlamadan net şekilde paylaşıyoruz. Size özel teklif için sayfadaki teklif formunu doldurabilirsiniz.","Pricing depends on the scope of the work, such as filming, editing and the number of pieces. We share the scope and the quote clearly before work starts. For a quote tailored to you, you can fill in the quote form on this page."],
+["time",/\bsure\b|surer|kac gun|ne zaman teslim|turnaround|how long|deadline/,"Süre, işin kapsamına ve içerik sayısına göre değişir. Kapsam ve takvim, iş başlamadan önce teklif aşamasında net biçimde ortaya konur.","The timeline depends on the scope and the number of pieces. Scope and schedule are set out clearly in the quote, before any work begins."],
+["terms",/revizyon|odeme|fatura|telif|hak(lar)?i\b|sozlesme|kdv|iade|revision|payment|invoice|copyright|contract|refund/,"Bu konuda net bir bilgi vermem doğru olmaz. Ekibimiz size doğrudan yanıt verir: {m} adresine yazabilir ya da teklif formunu doldurabilirsiniz.","I can’t give you a definite answer on that. Our team will reply to you directly: you can write to {m} or fill in the quote form."],
+["quote",/teklif|baslayal|nasil baslar|siparis|randevu|gorusme|iletisim|ulas|mail|e-posta|eposta|whatsapp|telefon|quote|contact|start|reach|email/,"Teklif için sayfadaki forma markanızı, hedefinizi, istediğiniz işi ve düşündüğünüz tarihi yazmanız yeterli. Dilerseniz {m} adresine de yazabilirsiniz. İhtiyacınızı dinleyip size bir plan ve teklif hazırlarız.","For a quote, just tell us about your brand, your goal, the work you need and your preferred date in the form on this page. You can also write to {m}. We listen to what you need and prepare a plan and a quote."],
+["process",/surec|nasil calis|adim|asama|process|how do you work|steps/,"Dört adımda çalışıyoruz: önce markanızı, hedefinizi ve kitlenizi dinliyoruz. Sonra kapsam, takvim ve teklifi planlıyoruz. Ardından çekim, kurgu, tasarım ve yapay zekâ çalışmalarını geri bildiriminizle aşama aşama üretiyoruz. Son olarak dosyaları her platformun istediği formatta, yayına hazır teslim ediyoruz.","We work in four steps. First we listen to your brand, goal and audience. Then we plan the scope, schedule and quote. Next we produce the filming, editing, design and AI work in stages, with your feedback. Finally we deliver the files ready to publish, in the formats each platform needs."],
+["social",/sosyal|instagram|tiktok|icerik takvim|topluluk|hesap yonet|social/,"Sosyal medya yönetiminde içerik takvimi, tasarım, paylaşım ve topluluk yönetimini üstleniyoruz. Amaç, hesaplarınızın düzenli ve tutarlı bir sesle konuşmasıdır.","In social media management we take care of the content calendar, design, publishing and community management. The aim is for your accounts to speak with one consistent voice."],
+["shoot",/cekim|film|produksiyon|mekan|etkinlik|shoot|filming|production/,"Tanıtım filmi, ürün, mekân ve etkinlik çekimleri yapıyoruz. Senaryodan sete kadar planlı ilerliyoruz.","We shoot promo films and product, venue and event footage. We plan everything from script to set."],
+["edit",/kurgu|montaj|altyazi|reels|shorts|renk|\bses\b|edit|subtitle/,"Kurgu, renk, ses, altyazı ve hareketli grafik çalışmalarını yürütüyoruz. Teslim; Reels, Shorts ve uzun formata uygun yapılır.","We handle editing, color, sound, subtitles and motion graphics. Delivery suits Reels, Shorts and long form."],
+["ai",/yapay zeka|\bai\b|seslendirme|artificial/,"Görsel, video, seslendirme ve kampanya fikirleri için yapay zekâ destekli üretim yapıyoruz. Hangi işte nasıl kullanılacağını planlama aşamasında birlikte netleştiriyoruz.","We use AI-assisted production for visuals, video, voice-over and campaign ideas. We clarify together at the planning stage what will be used where, and how."],
+["video",/video/,"Video tarafında hem çekim (tanıtım filmi, ürün, mekân ve etkinlik) hem de kurgu (renk, ses, altyazı ve hareketli grafik) hizmeti veriyoruz. Yalnızca birine ihtiyacınız varsa sadece onu da üstleniriz.","On video we offer both filming (promo films, product, venue and event shoots) and editing (color, sound, subtitles and motion graphics). If you only need one of them, we can take on just that."],
+["format",/format|teslim|dosya|deliver|export/,"Dosyaları her platformun istediği formatta, yayına hazır halde teslim ediyoruz: Reels, Shorts, uzun video ve görseller.","We deliver files ready to publish, in the formats each platform needs: Reels, Shorts, long form video and stills."],
+["services",/hizmet|ne yapiyor|neler yap|neyle ugras|service|what do you do|offer/,"OrkhonCreative olarak dört alanda çalışıyoruz: sosyal medya yönetimi, video çekimi, video kurgu ve yapay zekâ çalışmaları. Yalnızca birine ihtiyacınız varsa sadece onu da üstleniriz. Hangisi hakkında ayrıntı vermemi istersiniz?","At OrkhonCreative we work in four areas: social media management, video production, video editing and AI work. If you only need one of them, we can take on just that. Which would you like to hear more about?"]
+];
+const U=["Bu sorunun cevabını burada net veremiyorum. Ekibimiz size doğrudan dönsün isterseniz {m} adresine yazabilir ya da teklif formunu kullanabilirsiniz. Hizmetlerimiz ve çalışma sürecimiz hakkında ise hemen yardımcı olabilirim.","I can’t answer that precisely here. If you’d like our team to get back to you directly, you can write to {m} or use the quote form. I can help right away with our services and our way of working."];
+const fill=t=>t.replace(/\{m\}/g,mail);
+const local=text=>{const n=norm(text);for(const t of T)if(t[1].test(n))return fill(tx(t[2],t[3]));return fill(tx(U[0],U[1]))};
+
+/* Gerçek yapay zekâ: Worker'a istek */
+async function ask(){
+  const ctrl=new AbortController(),to=setTimeout(()=>ctrl.abort(),25000);
+  try{
+    const r=await fetch(CHAT.endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:hist.slice(-CHAT.maxHistory),lang}),signal:ctrl.signal});
+    if(!r.ok)throw new Error(r.status);
+    const d=await r.json();
+    if(!d||typeof d.reply!=="string"||!d.reply.trim())throw new Error("empty");
+    return d.reply.trim().slice(0,1500);
+  }finally{clearTimeout(to)}
+}
+
+const add=(cls,text)=>{const d=document.createElement("div");d.className="m "+cls;d.textContent=text;log.append(d);log.scrollTop=log.scrollHeight;return d};
+const typing=()=>{const d=document.createElement("div");d.className="m b typ";d.innerHTML="<i></i><i></i><i></i>";log.append(d);log.scrollTop=log.scrollHeight;return d};
+
+async function send(raw){
+  const text=(raw||"").trim().slice(0,500);
+  if(!text||busy)return;
+  busy=true;chips.hidden=true;add("u",text);hist.push({role:"user",content:text});inp.value="";
+  const t=typing();let reply,bad=false;
+  try{reply=live?await ask():await new Promise(r=>setTimeout(()=>r(local(text)),reduce?150:500+R()*400))}
+  catch(e){bad=true;reply=fill(tx("Şu anda yanıt veremiyorum. Lütfen {m} adresine yazın ya da teklif formunu kullanın.","I can’t reply right now. Please write to {m} or use the quote form."))}
+  t.remove();add(bad?"b err":"b",reply);
+  if(bad)hist.pop();else hist.push({role:"assistant",content:reply});
+  busy=false;if(!touch())inp.focus();
+}
+
+/* Açma / kapama */
+const vv=window.visualViewport;
+function fit(){if(!vv)return;chat.style.setProperty("--kb",Math.max(0,innerHeight-vv.height-vv.offsetTop)+"px");chat.style.setProperty("--vvh",vv.height+"px")}
+if(vv){vv.addEventListener("resize",fit);vv.addEventListener("scroll",fit)}
+const label=()=>btn.setAttribute("aria-label",chat.classList.contains("open")?tx("Asistanı kapat","Close assistant"):tx("Asistanı aç","Open assistant"));
+window.chatRefresh=label;
+function setOpen(o){
+  chat.classList.toggle("open",o);btn.setAttribute("aria-expanded",o);label();tease.classList.remove("show");
+  if(o){opened=true;fit();if(!touch())setTimeout(()=>inp.focus(),200)}
+}
+btn.onclick=()=>setOpen(!chat.classList.contains("open"));
+$("lb").addEventListener("click",()=>{if(chat.classList.contains("open"))setOpen(false)});
+tease.onclick=()=>setOpen(true);
+form.addEventListener("submit",e=>{e.preventDefault();send(inp.value)});
+chips.addEventListener("click",e=>{const c=e.target.closest(".chip");if(c)send(c.textContent)});
+$("chQuote").onclick=()=>{if(innerWidth<=520)setOpen(false);$("box").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"})};
+addEventListener("keydown",e=>{if(e.key==="Escape"&&chat.classList.contains("open")){setOpen(false);btn.focus()}});
+setTimeout(()=>{if(!opened)tease.classList.add("show");setTimeout(()=>tease.classList.remove("show"),9000)},6000);
+})();
+
 setTimeout(flash,2000);setInterval(flash,15000);
 </script>
 </body>
